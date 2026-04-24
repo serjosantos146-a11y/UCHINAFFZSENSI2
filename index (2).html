@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UCHINAFFZ SENSI</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#111827);color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}.app{width:360px;background:#111827;padding:22px;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.5)}h1{text-align:center;font-size:28px;margin:0 0 15px;color:#22c55e}.sub{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:14px}select,button,input{width:100%;padding:12px;border:none;border-radius:12px;margin:7px 0;font-size:15px}button{background:#22c55e;color:#fff;font-weight:700}.secondary{background:#3b82f6}.card{background:#1f2937;padding:14px;border-radius:14px;margin-top:10px;line-height:1.8}.small{font-size:13px;color:#cbd5e1}
+</style>
+</head>
+<body>
+<div class='app'>
+<h1>UCHINAFFZ SENSI</h1>
+<div class='sub'>Gerador de Sensibilidade + DPI</div>
+<select id='marca'>
+<option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>Outros</option>
+</select>
+<select id='fps'>
+<option>60 FPS</option><option>90 FPS</option><option>120 FPS</option>
+</select>
+<input id='modelo' placeholder='Digite o modelo do celular'>
+<button onclick='gerar()'>GERAR SENSI</button>
+<button class='secondary' onclick='calibrar()'>CALIBRAR SENSI</button>
+<div class='card' id='out'>Selecione seu aparelho e gere sua configuração.</div>
+</div>
+<script>
+function r(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function gerar(){
+let marca=document.getElementById('marca').value;
+let fps=document.getElementById('fps').value;
+let bonus=marca==='Samsung'?8:marca==='Motorola'?4:marca==='Xiaomi'?10:3;
+let fpsb=fps==='90 FPS'?6:fps==='120 FPS'?12:0;
+let dpi=r(400,700)+bonus;
+let geral=r(85,120)+bonus+fpsb;
+let red=r(75,100)+bonus;
+let x2=r(110,170)+fpsb;
+let x4=r(120,190)+fpsb;
+let awm=r(20,60);
+let mira=r(40,90);
+document.getElementById('out').innerHTML=`<b>CONFIG GERADA</b><br>DPI: ${dpi}<br>Geral: ${geral}<br>Red Dot: ${red}<br>2x: ${x2}<br>4x: ${x4}<br>AWM: ${awm}<br>Mira Livre: ${mira}`;
+}
+function calibrar(){
+let ajuste=r(-10,10);
+let texto=ajuste>0?'Aumente':'Diminua';
+document.getElementById('out').innerHTML=`<b>CALIBRAÇÃO</b><br>${texto} ${Math.abs(ajuste)} pontos na sensi geral.<br>Teste 3 partidas para adaptação.`;
+}
+</script>
+</body>
+</html>
